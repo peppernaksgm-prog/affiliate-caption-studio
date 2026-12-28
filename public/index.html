@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affiliate Caption Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#302923;--muted:#82776e;--cream:#faf7f2;--paper:#fffdf9;--pink:#e8c9c4;--rose:#a96f69;--line:#eee5dc;--green:#71836d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+header{padding:26px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fffdf9}
+.brand{font-family:"Playfair Display",serif;font-size:24px;font-weight:700}.brand span{color:var(--rose)}.tag{font-size:12px;color:var(--muted);background:#f4ebe5;padding:8px 12px;border-radius:30px}
+main{max-width:1120px;margin:38px auto;padding:0 22px}.hero{text-align:center;margin:0 auto 32px;max-width:650px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--rose);font-size:11px;font-weight:700}.hero h1{font:700 clamp(32px,5vw,48px) "Playfair Display",serif;margin:12px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.layout{display:grid;grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);gap:22px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 30px #59432a08}.panel h2{font:600 21px "Playfair Display",serif;margin:0 0 18px}.field{margin:16px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:14px "DM Sans";outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--rose)}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}.product-row{display:flex;gap:8px;margin-bottom:9px}.product-row input{flex:1;min-width:0}.remove{border:1px solid var(--line);background:white;border-radius:10px;color:var(--rose);width:42px;cursor:pointer;font-size:18px}.add{border:0;background:#f5ece7;color:#865c56;padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer;font-size:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;background:var(--ink);color:white;border-radius:12px;padding:14px;font:700 14px "DM Sans";cursor:pointer;margin-top:8px;transition:.2s}.btn:hover{background:#514238;transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.results-head h2{margin:0}.tabs{display:flex;background:#f4eee8;padding:4px;border-radius:10px}.tabs button{border:0;background:transparent;padding:8px 12px;border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 8px #0000000a}.empty{text-align:center;padding:60px 18px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:12px}.empty strong{display:block;color:var(--ink);margin-bottom:6px}.caption-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:white}.caption-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.caption-top b{font-size:12px}.pill{font-size:10px;color:var(--green);background:#eef2eb;padding:5px 8px;border-radius:20px}.caption-text{white-space:pre-wrap;line-height:1.65;font-size:13px;color:#50463e}.actions{display:flex;gap:8px;margin-top:13px}.small-btn{border:1px solid var(--line);background:#fffdf9;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;color:var(--ink)}.small-btn:hover{background:#f7eee8}.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.status{font-size:12px;color:var(--rose);margin-top:10px;min-height:18px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}main{margin:25px auto}.panel{padding:19px}}@media(max-width:440px){.grid2{grid-template-columns:1fr}.hero h1{font-size:34px}header{padding:18px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">affiliate <span>studio.</span></div><div class="tag">✦ honest reviews, better captions</div></header>
+<main>
+<section class="hero"><div class="eyebrow">your little content assistant</div><h1>Turn products into<br>words people love.</h1><p>Bikin caption affiliate yang terasa personal, jujur, dan menarik — tanpa gaya hard selling yang berlebihan.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>✦ Product details</h2>
+<div class="field"><label>LINK PRODUK AFFILIATE</label><div id="products"><div class="product-row"><input class="product-link" placeholder="Tempel link produk di sini"><button class="remove" title="Hapus produk" onclick="removeProduct(this)">×</button></div></div><button class="add" onclick="addProduct()">＋ Tambah produk</button><div class="hint">Masukkan link produk. Jika link tidak bisa dibaca otomatis, tambahkan nama dan deskripsi produk di bawah.</div></div>
+<div class="field"><label>NAMA / DESKRIPSI PRODUK (OPSIONAL)</label><textarea id="description" placeholder="Contoh: tote bag kanvas warna cream, ukuran cukup besar..."></textarea></div>
+<div class="field"><label>PENGALAMAN PRIBADI</label><textarea id="experience" placeholder="Apa yang kamu suka? Sudah berapa lama digunakan? Ceritakan hanya hal yang benar-benar kamu alami."></textarea><div class="hint">Biar caption terasa seperti honest review sungguhan. Tidak perlu diisi jika belum ada cerita spesifik.</div></div>
+<div class="field"><label>CATATAN TAMBAHAN (OPSIONAL)</label><input id="notes" placeholder="Misalnya: cocok untuk daily use, jangan terlalu formal..."></div>
+<div class="grid2">
+<div class="field"><label>GAYA CAPTION</label><select id="tone"><option value="Pilih otomatis sesuai produk">Auto (recommended)</option><option>Soft selling</option><option>Personal recommendation</option><option>Relatable</option><option>Curiosity hook</option><option>Honest review</option><option>Aesthetic</option></select></div>
+<div class="field"><label>PANJANG CAPTION</label><select id="length"><option value="short">Pendek</option><option value="medium" selected>Sedang</option><option value="long">Panjang</option></select></div>
+<div class="field"><label>BAHASA</label><select id="language"><option value="mix" selected>Mix (Indonesia-English)</option><option value="id">Indonesia</option><option value="en">English</option></select></div>
+<div class="field"><label>EMOJI</label><select id="emoji"><option value="some" selected>Sedikit</option><option value="none">Tanpa emoji</option><option value="many">Bebas</option></select></div>
+</div>
+<div class="field"><label>PLATFORM</label><div class="hint">Pinterest + X (Twitter) — keduanya akan dibuat sekaligus.</div></div>
+<button class="btn" id="generate" onclick="generate()">Generate my captions ✨</button><div class="status" id="status"></div>
+</section>
+<section class="panel">
+<div class="results-head"><h2>Your captions</h2><div class="tabs"><button class="active" id="tabPinterest" onclick="showTab('pinterest')">Pinterest</button><button id="tabX" onclick="showTab('x')">X / Twitter</button></div></div>
+<div id="results"><div class="empty"><div class="symbol">✎</div><strong>Your next favorite caption starts here.</strong>Masukkan produk dan klik Generate untuk melihat hasilnya.</div></div>
+<div class="notice">♡ Catatan: link affiliate sebaiknya tetap diberi disclosure agar audiens tahu bahwa kamu dapat menerima komisi dari pembelian melalui link tersebut.</div>
+</section>
+</div>
+</main>
+<div class="footer">Made for creators who love sharing good finds. ♡</div>
+<script>
+let output={pinterest:[],x:[]}, currentTab="pinterest";
+function addProduct(){const d=document.createElement("div");d.className="product-row";d.innerHTML='<input class="product-link" placeholder="Tempel link produk lainnya"><button class="remove" title="Hapus produk" onclick="removeProduct(this)">×</button>';document.getElementById("products").appendChild(d)}
+function removeProduct(btn){const rows=document.querySelectorAll(".product-row");if(rows.length===1){btn.previousElementSibling.value="";return}btn.parentElement.remove()}
+function showTab(tab){currentTab=tab;document.getElementById("tabPinterest").classList.toggle("active",tab==="pinterest");document.getElementById("tabX").classList.toggle("active",tab==="x");render()}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const items=output[currentTab]||[], root=document.getElementById("results");
+ if(!items.length){root.innerHTML='<div class="empty"><div class="symbol">✎</div><strong>Belum ada caption untuk platform ini.</strong>Generate caption untuk mulai.</div>';return}
+ root.innerHTML=items.map((item,i)=>{const text=typeof item==="string"?item:item.caption||"";return `<article class="caption-card"><div class="caption-top"><b>VERSION ${i+1}</b><span class="pill">✦ ready to post</span></div><div class="caption-text">${escapeHtml(text)}</div><div class="actions"><button class="small-btn" onclick="copyCaption(${i})">▢ Copy caption</button><button class="small-btn" onclick="favoriteCaption(${i})">♡ Favorite</button></div></article>`}).join("");
+}
+async function copyCaption(i){const item=output[currentTab][i];const text=typeof item==="string"?item:item.caption||"";try{await navigator.clipboard.writeText(text);document.getElementById("status").textContent="Caption berhasil disalin ✨"}catch{document.getElementById("status").textContent="Clipboard tidak tersedia di browser ini."}}
+function favoriteCaption(i){const item=output[currentTab][i];let fav=JSON.parse(localStorage.getItem("affiliateFavorites")||"[]");fav.unshift({platform:currentTab,caption:typeof item==="string"?item:item.caption||"",savedAt:new Date().toISOString()});localStorage.setItem("affiliateFavorites",JSON.stringify(fav));document.getElementById("status").textContent="Disimpan ke Favorite ♡"}
+async function generate(){
+ const links=[...document.querySelectorAll(".product-link")].map(x=>x.value.trim()).filter(Boolean);
+ const description=document.getElementById("description").value.trim();
+ if(!links.length&&!description){document.getElementById("status").textContent="Masukkan link atau deskripsi produk terlebih dahulu.";return}
+ const btn=document.getElementById("generate"),status=document.getElementById("status");btn.disabled=true;btn.textContent="Creating your captions...";status.textContent="AI sedang menyusun caption untuk Pinterest dan X.";
+ try{
+  const products=links.map((url,i)=>({url,name:links.length===1?description:"Product "+(i+1),description}));
+  if(!links.length)products.push({url:"",name:description,description});
+  const response=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({products,platform:"both",language:document.getElementById("language").value,tone:document.getElementById("tone").value,length:document.getElementById("length").value,emoji:document.getElementById("emoji").value,experience:document.getElementById("experience").value,notes:document.getElementById("notes").value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Terjadi kesalahan.");
+  output={pinterest:data.pinterest||[],x:data.x||[]};showTab("pinterest");status.textContent="Selesai! Pilih caption yang paling kamu suka."; 
+ }catch(e){status.textContent=e.message.includes("Failed to fetch")?"Server belum berjalan. Jalankan npm install lalu npm start.":e.message}
+ finally{btn.disabled=false;btn.textContent="Generate my captions ✨"}
+}
+</script>
+</body></html>
